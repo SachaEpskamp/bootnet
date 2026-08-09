@@ -49,9 +49,9 @@ bootnet_parSim <- function(
     ######################
     ## use Socket clusters
     if (!debug){
-      cl <- snow::makeSOCKcluster(nClust)
+      cl <- makeCluster(nClust, type = "PSOCK")
     } else {
-      cl <- snow::makeSOCKcluster(nClust, outfile = "clusterLOG.txt")
+      cl <- makeCluster(nClust, type = "PSOCK", outfile = "clusterLOG.txt")
     }
     on.exit(stopCluster(cl), add = TRUE)
 

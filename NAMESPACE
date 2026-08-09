@@ -7,8 +7,6 @@ importFrom("stats", "var")
 
 #importFrom("GGMncv","ggmncv")
 
-  importFrom("snow","setDefaultClusterOptions")
-
 # Transformations:
 export(quantile_transformation)
 export(rank_transformation)
@@ -87,7 +85,7 @@ export(IsingGenerator)
 
 # Imports:
 #import(dplyr)
-import(snow)
+importFrom("parallel","makeCluster","stopCluster","clusterExport")
 importFrom(IsingFit,"IsingFit")
 import(qgraph)
 import(ggplot2)
