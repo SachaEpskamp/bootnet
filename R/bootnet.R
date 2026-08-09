@@ -662,14 +662,16 @@ bootnet <- function(
 
         if (Sys.getenv("RSTUDIO") == "1" && !nzchar(Sys.getenv("RSTUDIO_TERM")) &&
             Sys.info()["sysname"] == "Darwin" && gsub("\\..*","",getRversion()) == "4") {
-            snow::setDefaultClusterOptions(setup_strategy = "sequential")
+            setupStrategy <- "sequential"
+        } else {
+            setupStrategy <- "parallel"
         }
 
         if (nCores < 2){
             stop("nCores must be >= 2 to use parallel computation")
         }
         nClust <- nCores
-        cl <- snow::makeSOCKcluster(nClust)
+        cl <- makeCluster(nClust, type = "PSOCK", setup_strategy = setupStrategy)
         on.exit(stopCluster(cl), add = TRUE)
 
         # IF graph or data is missing, dummy graph:
