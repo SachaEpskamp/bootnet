@@ -89,6 +89,9 @@ plot.bootnetResult <- function(x, graph,
     }
     q$graphAttributes$Edges$color <- edgeCols
     plot(q)
+    # Return the qgraph object (as the other branches do via qgraph()), not
+    # the par() settings that plot.qgraph() returns:
+    invisible(q)
   } else {
 
     qgraph::qgraph(wMat,labels=labels,directed=directed,
